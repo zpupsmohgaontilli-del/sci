@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>विज्ञानमित्र - स्मार्ट विज्ञान प्रयोगशाळा</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #ecfeff 0%, #e0f2fe 45%, #f0fdf4 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --border-soft: rgba(203, 213, 225, 0.95);
+      --primary: #0284c7;
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 6px 10px -6px rgba(15, 23, 42, 0.04);
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100dvw;
+      overflow: hidden;
+      font-family: 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', 'Kohinoor Devanagari', system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+    }
+
+    body.large-text {
+      --font-scale: 1.15;
+    }
+
+    body.high-contrast {
+      --bg-grad: #000000;
+      --card-bg: #0a0a0a;
+      --text-main: #ffffff;
+      --text-sub: #fde047;
+      --border-soft: #facc15;
+      --primary: #facc15;
+      --shadow-card: 0 0 0 2px #facc15;
+      background: #000000 !important;
+      color: #ffffff !important;
+    }
+
+    body.reduce-motion *,
+    body.reduce-motion *::before,
+    body.reduce-motion *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    #app {
+      position: relative;
+      height: 100dvh;
+      width: 100dvw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    /* Floating Background Science Icons */
+    .bg-symbols {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+      opacity: 0.14;
+    }
+    body.high-contrast .bg-symbols,
+    body.reduce-motion .bg-symbols {
+      display: none;
+    }
+    .bg-sym {
+      position: absolute;
+      font-weight: 900;
+      animation: floatSym 7s ease-in-out infinite;
+    }
+    @keyframes floatSym {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(8deg); }
+    }
+
+    /* TWO-TIER HEADER: Row 1 = Clear Title, Row 2 = Sub-header Action Buttons */
+    header {
+      flex-shrink: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 2px solid var(--border-soft);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+    }
+    body.high-contrast header {
+      background: #000000;
+      border-bottom: 2px solid #facc15;
+    }
+
+    /* Row 1: Dedicated Heading Banner */
+    .header-title-bar {
+      width: 100%;
+      padding: clamp(5px, 0.9dvh, 9px) clamp(10px, 2vw, 24px);
+      background: linear-gradient(90deg, #e0f2fe 0%, #dcfce7 50%, #fef9c3 100%);
+      border-bottom: 1px solid rgba(203, 213, 225, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+    body.high-contrast .header-title-bar {
+      background: #0a0a0a;
+      border-bottom: 1px solid #facc15;
+    }
+
+    .logo-badge {
+      width: clamp(32px, 4.2dvh, 42px);
+      height: clamp(32px, 4.2dvh, 42px);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(18px, 2.5dvh, 24px);
+      font-weight: 900;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.3);
+      flex-shrink: 0;
+    }
+    body.high-contrast .logo-badge {
+      background: #facc15;
+      color: #000000;
+      box-shadow: none;
+    }
+
+    .title-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .app-title {
+      font-size: calc(clamp(16px, 2.5dvh, 24px) * var(--font-scale));
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #0369a1, #047857, #b45309);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 88vw;
+    }
+    body.high-contrast .app-title {
+      background: none;
+      -webkit-text-fill-color: #facc15;
+      color: #facc15;
+    }
+
+    .app-subtitle {
+      font-size: clamp(10px, 1.35dvh, 12px);
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-top: 1px;
+    }
+
+    /* Row 2: Sub-header Action Bar */
+    .sub-header-bar {
+      width: 100%;
+      padding: clamp(4px, 0.7dvh, 7px) clamp(8px, 1.8vw, 20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(5px, 1vw, 10px);
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.96);
+    }
+    body.high-contrast .sub-header-bar {
+      background: #000000;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: clamp(4px, 0.6dvh, 6px) clamp(8px, 1.1vw, 12px);
+      border-radius: 10px;
+      font-size: clamp(11px, 1.45dvh, 13px);
+      font-weight: 800;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+    body.high-contrast .pill-btn {
+      background: #000000;
+      color: #ffffff;
+      border: 2px solid #facc15;
+    }
+
+    .btn-a11y {
+      position: relative;
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0369a1;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+    }
+    .btn-a11y:hover {
+      background: #0369a1;
+    }
+    body.high-contrast .btn-a11y {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    .a11y-dot {
+      display: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      border: 1.5px solid #ffffff;
+    }
+    .a11y-dot.active {
+      display: inline-block;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: clamp(4px, 0.6dvh, 6px) clamp(8px, 1vw, 11px);
+      border-radius: 10px;
+      font-size: clamp(11px, 1.45dvh, 13px);
+      font-weight: 800;
+      border: 1.5px solid;
+      white-space: nowrap;
+    }
+    .stat-level {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+    .stat-score {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+    .stat-badges {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
+      cursor: pointer;
+    }
+    body.high-contrast .stat-pill {
+      background: #000000 !important;
+      color: #facc15 !important;
+      border: 2px solid #facc15 !important;
+    }
+
+    /* MAIN CONTENT AREA */
+    main {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(6px, 1.1dvh, 12px) clamp(10px, 2vw, 20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* HOME VIEW */
+    #home-view {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(6px, 1dvh, 10px);
+    }
+
+    .welcome-banner {
+      flex-shrink: 0;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 14px;
+      padding: clamp(6px, 0.9dvh, 10px) clamp(12px, 2vw, 18px);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .welcome-text h2 {
+      font-size: calc(clamp(13px, 1.8dvh, 17px) * var(--font-scale));
+      font-weight: 900;
+      color: var(--text-main);
+    }
+    .welcome-text p {
+      font-size: clamp(11px, 1.4dvh, 13px);
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+    .adaptive-tag {
+      background: #dcfce7;
+      color: #166534;
+      border: 1.5px solid #86efac;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: clamp(10px, 1.35dvh, 12px);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    body.high-contrast .adaptive-tag {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    /* 6 TOPIC BOXES GRID */
+    .topics-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: clamp(8px, 1.2dvh, 14px);
+    }
+    @media (min-width: 768px) {
+      .topics-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+      }
+    }
+
+    .topic-card {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      min-height: 0;
+      border: none;
+      border-radius: 18px;
+      padding: clamp(8px, 1.3dvh, 16px);
+      color: #ffffff;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.16);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      overflow: hidden;
+    }
+    .topic-card:hover {
+      transform: translateY(-2px);
+    }
+    .topic-card:active {
+      transform: scale(0.97);
+    }
+    .topic-card:focus-visible {
+      outline: 4px solid #facc15;
+      outline-offset: 2px;
+    }
+
+    .grad-bio { background: linear-gradient(135deg, #16a34a, #065f46); }
+    .grad-body { background: linear-gradient(135deg, #e11d48, #9f1239); }
+    .grad-matter { background: linear-gradient(135deg, #0284c7, #1e40af); }
+    .grad-force { background: linear-gradient(135deg, #d97706, #9a3412); }
+    .grad-earth { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
+    .grad-daily { background: linear-gradient(135deg, #0d9488, #115e59); }
+
+    body.high-contrast .topic-card {
+      background: #000000 !important;
+      border: 3px solid #facc15 !important;
+      box-shadow: none !important;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .card-symbol {
+      width: clamp(32px, 4.5dvh, 48px);
+      height: clamp(32px, 4.5dvh, 48px);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(18px, 2.6dvh, 26px);
+      font-weight: 900;
+    }
+    body.high-contrast .card-symbol {
+      background: #facc15;
+      color: #000000;
+    }
+    .card-lvl-pill {
+      background: rgba(0, 0, 0, 0.26);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: clamp(10px, 1.35dvh, 12px);
+      font-weight: 800;
+    }
+    body.high-contrast .card-lvl-pill {
+      background: #000000;
+      border: 1.5px solid #facc15;
+      color: #facc15;
+    }
+
+    .card-mid {
+      margin: auto 0;
+    }
+    .card-title {
+      font-size: calc(clamp(14px, 2.05dvh, 19.5px) * var(--font-scale));
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    body.high-contrast .card-title {
+      color: #facc15;
+    }
+    .card-desc {
+      font-size: clamp(10.5px, 1.35dvh, 12.5px);
+      font-weight: 600;
+      opacity: 0.93;
+      margin-top: 2px;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-bot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      padding-top: clamp(4px, 0.6dvh, 7px);
+      font-size: clamp(10.5px, 1.4dvh, 12.5px);
+      font-weight: 800;
+    }
+    body.high-contrast .card-bot {
+      border-top-color: #facc15;
+      color: #ffffff;
+    }
+
+    /* PRACTICE VIEW */
+    #practice-view {
+      display: none;
+      height: 100%;
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(6px, 1dvh, 10px);
+    }
+    #practice-view.active {
+      display: flex;
+    }
+
+    .practice-topbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .back-btn {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-soft);
+      padding: clamp(5px, 0.7dvh, 8px) 12px;
+      border-radius: 12px;
+      font-size: clamp(12px, 1.55dvh, 14px);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    body.high-contrast .back-btn {
+      background: #000000;
+      color: #facc15;
+      border: 2px solid #facc15;
+    }
+
+    .topic-badge {
+      padding: clamp(5px, 0.7dvh, 8px) 14px;
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: clamp(12px, 1.65dvh, 15px);
+      font-weight: 900;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+    body.high-contrast .topic-badge {
+      background: #facc15 !important;
+      color: #000000 !important;
+    }
+
+    .streak-pill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #fde68a;
+      padding: clamp(5px, 0.7dvh, 8px) 11px;
+      border-radius: 12px;
+      font-size: clamp(11px, 1.45dvh, 13px);
+      font-weight: 800;
+    }
+    body.high-contrast .streak-pill {
+      background: #000000;
+      color: #facc15;
+      border: 2px solid #facc15;
+    }
+
+    /* Progress Bar */
+    .progress-box {
+      flex-shrink: 0;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: clamp(5px, 0.7dvh, 8px) 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: clamp(11px, 1.4dvh, 12.5px);
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+    .progress-track {
+      width: 100%;
+      height: clamp(8px, 1.1dvh, 11px);
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    body.high-contrast .progress-track {
+      background: #262626;
+      border: 1px solid #facc15;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #0284c7, #10b981, #eab308);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    body.high-contrast .progress-fill {
+      background: #facc15;
+    }
+
+    /* Question Card */
+    .question-card {
+      flex: 1 1 auto;
+      min-height: 0;
+      background: var(--card-bg);
+      border: 2px solid var(--border-soft);
+      border-radius: 20px;
+      padding: clamp(10px, 1.5dvh, 18px);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-num {
+      background: #f1f5f9;
+      color: #475569;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: clamp(11px, 1.4dvh, 12.5px);
+      font-weight: 800;
+    }
+    body.high-contrast .q-num {
+      background: #000000;
+      color: #facc15;
+      border: 1.5px solid #facc15;
+    }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: clamp(11px, 1.4dvh, 12.5px);
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid;
+    }
+    .btn-listen {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+    .btn-hint {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #fcd34d;
+    }
+    body.high-contrast .mini-btn {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    /* Question Text Area */
+    .q-display {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px 6px;
+      gap: 6px;
+    }
+    .q-visual-emoji {
+      font-size: clamp(24px, 4.2dvh, 38px);
+      line-height: 1;
+    }
+    .q-text {
+      font-size: calc(clamp(15px, 2.45dvh, 23px) * var(--font-scale));
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.38;
+    }
+
+    /* 4 Options Grid */
+    .options-grid {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(8px, 1.2dvh, 12px);
+      margin-top: 4px;
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: clamp(8px, 1.25dvh, 13px) clamp(10px, 1.4vw, 15px);
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: calc(clamp(13px, 1.95dvh, 18px) * var(--font-scale));
+      font-weight: 800;
+      text-align: left;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: #e0f2fe;
+      border-color: #0284c7;
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    body.high-contrast .opt-btn {
+      background: #000000;
+      color: #ffffff;
+      border: 2.5px solid #facc15;
+    }
+
+    .opt-letter {
+      width: clamp(24px, 3.2dvh, 30px);
+      height: clamp(24px, 3.2dvh, 30px);
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(12px, 1.55dvh, 14px);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    body.high-contrast .opt-letter {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    .opt-btn.correct {
+      background: #10b981 !important;
+      border-color: #059669 !important;
+      color: #ffffff !important;
+      animation: popWin 0.35s ease;
+    }
+    .opt-btn.correct .opt-letter {
+      background: #ffffff !important;
+      color: #059669 !important;
+      border-color: #ffffff !important;
+    }
+    .opt-btn.wrong {
+      background: #f43f5e !important;
+      border-color: #e11d48 !important;
+      color: #ffffff !important;
+      animation: shakeWrong 0.35s ease;
+    }
+    .opt-btn.wrong .opt-letter {
+      background: #ffffff !important;
+      color: #e11d48 !important;
+      border-color: #ffffff !important;
+    }
+    body.high-contrast .opt-btn.correct {
+      background: #facc15 !important;
+      color: #000000 !important;
+      border-color: #ffffff !important;
+    }
+    body.high-contrast .opt-btn.wrong {
+      background: #7f1d1d !important;
+      color: #ffffff !important;
+      border-color: #fca5a5 !important;
+    }
+
+    @keyframes popWin {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Feedback & Next Button Row */
+    .feedback-row {
+      flex-shrink: 0;
+      min-height: clamp(38px, 5dvh, 48px);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .feedback-msg {
+      flex: 1 1 auto;
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: clamp(12px, 1.55dvh, 14px);
+      font-weight: 800;
+      display: none;
+    }
+    .feedback-msg.show {
+      display: block;
+    }
+    .feedback-msg.ok {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1.5px solid #6ee7b7;
+    }
+    .feedback-msg.err {
+      background: #ffe4e6;
+      color: #9f1239;
+      border: 1.5px solid #fda4af;
+    }
+    body.high-contrast .feedback-msg.ok,
+    body.high-contrast .feedback-msg.err {
+      background: #000000;
+      color: #facc15;
+      border: 2px solid #facc15;
+    }
+
+    .next-btn {
+      display: none;
+      padding: clamp(7px, 1dvh, 10px) 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, #0284c7, #0d9488);
+      color: #ffffff;
+      font-size: clamp(12px, 1.6dvh, 14.5px);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+      white-space: nowrap;
+    }
+    .next-btn.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    body.high-contrast .next-btn {
+      background: #facc15;
+      color: #000000;
+    }
+
+    /* FOOTER */
+    footer {
+      flex-shrink: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      text-align: center;
+      padding: clamp(5px, 0.8dvh, 8px) 10px;
+      font-size: clamp(10.5px, 1.4dvh, 13px);
+      font-weight: 700;
+      border-top: 2px solid #10b981;
+      z-index: 20;
+    }
+    body.high-contrast footer {
+      background: #000000;
+      color: #facc15;
+      border-top: 2px solid #facc15;
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 470px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 20px;
+      padding: 18px;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+    }
+    body.high-contrast .modal-box {
+      background: #000000;
+      color: #ffffff;
+      border: 3px solid #facc15;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    body.high-contrast .modal-head {
+      border-bottom-color: #facc15;
+    }
+    .modal-title {
+      font-size: 17px;
+      font-weight: 900;
+    }
+    body.high-contrast .modal-title {
+      color: #facc15;
+    }
+    .close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    body.high-contrast .close-btn {
+      background: #facc15;
+      color: #000000;
+    }
+
+    .a11y-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      margin-bottom: 8px;
+    }
+    body.high-contrast .a11y-row {
+      background: #0a0a0a;
+      border-color: #facc15;
+    }
+    .a11y-info strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .a11y-info span {
+      display: block;
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    body.high-contrast .a11y-info span {
+      color: #fde047;
+    }
+
+    .toggle-switch {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      border: 1.5px solid #cbd5e1;
+      background: #e2e8f0;
+      color: #334155;
+      cursor: pointer;
+      min-width: 68px;
+    }
+    .toggle-switch.on {
+      background: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+    body.high-contrast .toggle-switch.on {
+      background: #facc15;
+      color: #000000;
+      border-color: #facc15;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .badge-item {
+      padding: 10px 6px;
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      text-align: center;
+      opacity: 0.45;
+    }
+    .badge-item.unlocked {
+      opacity: 1;
+      background: #dcfce7;
+      border-color: #16a34a;
+    }
+    body.high-contrast .badge-item.unlocked {
+      background: #000000;
+      border-color: #facc15;
+      color: #facc15;
+    }
+    .badge-icon { font-size: 24px; }
+    .badge-name { font-size: 11px; font-weight: 900; margin-top: 3px; }
+    .badge-req { font-size: 9.5px; font-weight: 700; color: #64748b; }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating Background Science Icons -->
+  <div class="bg-symbols" aria-hidden="true">
+    <span class="bg-sym" style="top:14%;left:6%;font-size:34px;">⚛️</span>
+    <span class="bg-sym" style="top:24%;right:8%;font-size:36px;animation-delay:1s;">🌱</span>
+    <span class="bg-sym" style="bottom:20%;left:9%;font-size:34px;animation-delay:2s;">🔬</span>
+    <span class="bg-sym" style="bottom:18%;right:7%;font-size:36px;animation-delay:1.5s;">🌍</span>
+    <span class="bg-sym" style="top:54%;left:4%;font-size:30px;animation-delay:2.5s;">💡</span>
+  </div>
+
+  <div id="app">
+    <!-- TWO-TIER HEADER: Row 1 = Clear Title, Row 2 = Sub-header Action Buttons -->
+    <header>
+      <div class="header-title-bar">
+        <div class="logo-badge" aria-hidden="true">⚛️</div>
+        <div class="title-wrap">
+          <h1 class="app-title">विज्ञानमित्र - स्मार्ट विज्ञान प्रयोगशाळा</h1>
+          <div class="app-subtitle">इयत्ता १ ली ते ८ वी • स्वयंचलित काठिण्यपातळी व गेमिफाईड विज्ञान प्रयोगशाळा</div>
+        </div>
+      </div>
+
+      <div class="sub-header-bar">
+        <button id="btn-a11y" class="pill-btn btn-a11y" type="button" title="दिव्यांगस्नेही सुविधा (Accessibility)">
+          ♿ दिव्यांगस्नेही <span id="a11y-dot" class="a11y-dot"></span>
+        </button>
+
+        <button id="btn-script" class="pill-btn" type="button" title="अंक पद्धती बदला">
+          अंक: <span id="script-label">१२३</span>
+        </button>
+
+        <button id="btn-sound" class="pill-btn" type="button" title="आवाज चालू/बंद">
+          🔊 आवाज
+        </button>
+
+        <div class="stat-pill stat-level">
+          🎯 स्तर: <span id="hdr-level">१</span>/८
+        </div>
+
+        <div class="stat-pill stat-score">
+          ⭐ गुण: <span id="hdr-score">०</span>
+        </div>
+
+        <button id="btn-badges" class="stat-pill stat-badges" type="button">
+          🏆 बक्षिसे (<span id="hdr-badge-count">०</span>/६)
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN VIEWPORT -->
+    <main>
+      <!-- HOME SCREEN -->
+      <section id="home-view" aria-label="मुख्य पान">
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h2>नमस्कार बालवैज्ञानिकांनो! आज कोणता विज्ञान प्रयोग खेळायचा?</h2>
+            <p>कोणत्याही एका पेटीवर क्लिक करा — विज्ञानाचे मजेशीर प्रश्न लगेच सुरू होतील!</p>
+          </div>
+          <div class="adaptive-tag">🧠 तुमच्या क्षमतेनुसार काठिण्यपातळी आपोआप बदलते</div>
+        </div>
+
+        <div class="topics-grid" id="topics-grid"></div>
+      </section>
+
+      <!-- PRACTICE SCREEN -->
+      <section id="practice-view" aria-label="विज्ञान सराव विभाग">
+        <div class="practice-topbar">
+          <button id="btn-back" class="back-btn" type="button">⬅ मुख्य पान</button>
+          <div id="prac-topic-badge" class="topic-badge">सजीव सृष्टी व वनस्पती</div>
+          <div class="streak-pill">🔥 सलग बरोबर: <span id="prac-streak">०</span></div>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-labels">
+            <span id="prac-grade-label">इयत्ता १ ली पातळी (खूप सोपे)</span>
+            <span>स्तर <span id="prac-level">१</span> / ८</span>
+          </div>
+          <div class="progress-track">
+            <div id="prac-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="q-header">
+            <span class="q-num">प्रश्न क्रमांक <span id="prac-qnum">१</span></span>
+            <div class="q-actions">
+              <button id="btn-speak-q" class="mini-btn btn-listen" type="button">🗣️ ऐका</button>
+              <button id="btn-hint" class="mini-btn btn-hint" type="button">💡 मदत / स्पष्टीकरण</button>
+            </div>
+          </div>
+
+          <div class="q-display">
+            <div id="q-emoji" class="q-visual-emoji">🌱</div>
+            <div id="q-text" class="q-text">वनस्पतींना अन्न तयार करण्यासाठी कशाची गरज असते?</div>
+          </div>
+
+          <div class="options-grid" id="options-grid"></div>
+
+          <div class="feedback-row">
+            <div id="feedback-msg" class="feedback-msg" role="status"></div>
+            <button id="btn-next" class="next-btn" type="button">पुढील प्रश्न ➔</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      © Vrushabh H. Borkar, Graduate Teacher, ZP Upper Primary School, Mohgaon (Tilli), Block - Goregaon, Dist - Gondia
+    </footer>
+  </div>
+
+  <!-- SPECIALLY ABLED MODAL -->
+  <div id="modal-a11y" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="a11y-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div id="a11y-modal-title" class="modal-title">♿ दिव्यांगस्नेही विशेष सुविधा</div>
+        <button class="close-btn" data-close="modal-a11y" type="button">✕</button>
+      </div>
+
+      <div class="a11y-row">
+        <div class="a11y-info">
+          <strong>🗣️ बोलणारे विज्ञान (शुद्ध मराठी आवाज)</strong>
+          <span>प्रश्न, पर्याय व सर्व संख्या शुद्ध मराठीत वाचून दाखवते</span>
+        </div>
+        <button id="tog-tts" class="toggle-switch" type="button">बंद</button>
+      </div>
+
+      <div class="a11y-row">
+        <div class="a11y-info">
+          <strong>🌓 उच्च कॉन्ट्रास्ट रंग (High Contrast)</strong>
+          <span>अल्पदृष्टी विद्यार्थ्यांसाठी काळ्या पार्श्वभूमीवर चमकदार पिवळा रंग</span>
+        </div>
+        <button id="tog-hc" class="toggle-switch" type="button">बंद</button>
+      </div>
+
+      <div class="a11y-row">
+        <div class="a11y-info">
+          <strong>🔠 मोठे अक्षर (Large Text)</strong>
+          <span>प्रश्न, अंक आणि पर्यायांची बटणे अधिक मोठी दिसतात</span>
+        </div>
+        <button id="tog-lt" class="toggle-switch" type="button">बंद</button>
+      </div>
+
+      <div class="a11y-row">
+        <div class="a11y-info">
+          <strong>⏸️ ॲनिमेशन थांबवा (Reduce Motion)</strong>
+          <span>हालचाल व चमकणाऱ्या कन्फेटीची संवेदनशीलता असणाऱ्यांसाठी</span>
+        </div>
+        <button id="tog-rm" class="toggle-switch" type="button">बंद</button>
+      </div>
+
+      <div style="font-size:11.5px;font-weight:700;color:#475569;background:#f1f5f9;padding:8px 10px;border-radius:10px;margin-top:6px;">
+        ⌨️ <strong>कीबोर्ड शॉर्टकट्स:</strong> पर्यायासाठी <b>A, B, C, D</b> किंवा <b>1-4</b> | ऐकण्यासाठी <b>Space</b> | मदतीसाठी <b>H</b> | पुढे जाण्यासाठी <b>Enter</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- HINT MODAL -->
+  <div id="modal-hint" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hint-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div id="hint-modal-title" class="modal-title">💡 सोपे वैज्ञानिक स्पष्टीकरण</div>
+        <button class="close-btn" data-close="modal-hint" type="button">✕</button>
+      </div>
+      <p id="hint-body" style="font-size:15px;font-weight:700;line-height:1.55;margin-bottom:14px;"></p>
+      <button class="next-btn show" style="width:100%;justify-content:center;" data-close="modal-hint" type="button">समजले! आता उत्तर देऊया 👍🏻</button>
+    </div>
+  </div>
+
+  <!-- BADGES MODAL -->
+  <div id="modal-badges" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="badges-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div id="badges-modal-title" class="modal-title">🏆 तुमची कमावलेली विज्ञान पदके</div>
+        <button class="close-btn" data-close="modal-badges" type="button">✕</button>
+      </div>
+      <div id="badges-grid" class="badges-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. PURE MARATHI NUMBER-TO-WORDS ENGINE (0 to 99999 + Decimals, %, °C, Fractions)
+      const MARATHI_0_99 = [
+        "शून्य", "एक", "दोन", "तीन", "चार", "पाच", "सहा", "सात", "आठ", "नऊ",
+        "दहा", "अकरा", "बारा", "तेरा", "चौदा", "पंधरा", "सोळा", "सतरा", "अठरा", "एकोणीस",
+        "वीस", "एकवीस", "बावीस", "तेवीस", "चोवीस", "पंचवीस", "सव्वीस", "सत्तावीस", "अठ्ठावीस", "एकोणतीस",
+        "तीस", "एकतीस", "बत्तीस", "तेहतीस", "चौतीस", "पस्तीस", "छत्तीस", "सदतीस", "अडतीस", "एकोणचाळीस",
+        "चाळीस", "एक्केचाळीस", "बेचाळीस", "त्रेचाळीस", "चव्वेचाळीस", "पंचेचाळीस", "सेहेचाळीस", "सत्तेचाळीस", "अठ्ठेचाळीस", "एकोणपन्नास",
+        "पन्नास", "एक्कावन्न", "बावन्न", "त्रेपन्न", "चोपन्न", "पंचावन्न", "छप्पन्न", "सत्तावन्न", "अठ्ठावन्न", "एकोणसाठ",
+        "साठ", "एकसष्ट", "बासष्ट", "त्रेसष्ट", "चौसष्ट", "पासष्ट", "सहासष्ट", "सदुसष्ट", "अडुसष्ट", "एकोणसत्तर",
+        "सत्तर", "एक्काहत्तर", "बाहत्तर", "त्र्याहत्तर", "चौऱ्याहत्तर", "पंचाहत्तर", "शहात्तर", "सत्याहत्तर", "अठ्ठ्याहत्तर", "एकोणऐंशी",
+        "ऐंशी", "एक्क्याऐंशी", "ब्याऐंशी", "त्र्याऐंशी", "चौऱ्याऐंशी", "पंच्याऐंशी", "शहाऐंशी", "सत्याऐंशी", "अठ्ठ्याऐंशी", "एकोणनव्वद",
+        "नव्वद", "एक्क्याण्णव", "ब्याण्णव", "त्र्याण्णव", "चौऱ्याण्णव", "पंचाण्णव", "शहाण्णव", "सत्याण्णव", "अठ्ठ्याण्णव", "नव्व्याण्णव"
+      ];
+
+      function intToMarathiWords(num) {
+        if (isNaN(num)) return "";
+        if (num < 0) return "ऋण " + intToMarathiWords(Math.abs(num));
+        if (num < 100) return MARATHI_0_99[num];
+        if (num === 100) return "शंभर";
+        if (num < 1000) {
+          const h = Math.floor(num / 100);
+          const rem = num % 100;
+          const hPrefix = h === 1 ? "एकशे" : (h === 2 ? "दोनशे" : MARATHI_0_99[h] + "शे");
+          return rem === 0 ? (h === 1 ? "शंभर" : hPrefix) : hPrefix + " " + intToMarathiWords(rem);
+        }
+        if (num < 100000) {
+          const th = Math.floor(num / 1000);
+          const rem = num % 1000;
+          const thPart = intToMarathiWords(th) + " हजार";
+          return rem === 0 ? thPart : thPart + " " + intToMarathiWords(rem);
+        }
+        return String(num);
+      }
+
+      const DEV_DIGITS = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+      function devToAscii(str) {
+        return String(str).replace(/[०-९]/g, ch => DEV_DIGITS.indexOf(ch));
+      }
+
+      function convertTextToMarathiSpeech(rawText) {
+        let txt = devToAscii(rawText);
+        // Decimals like 98.6 or 37.5
+        txt = txt.replace(/(\d+)\.(\d+)/g, (_, a, b) => {
+          const decDigits = b.split("").map(d => MARATHI_0_99[parseInt(d, 10)]).join(" ");
+          return intToMarathiWords(parseInt(a, 10)) + " दशांश " + decDigits;
+        });
+        // Fractions like 1/5 or 3/4
+        txt = txt.replace(/(\d+)\s*\/\s*(\d+)/g, (_, n, d) => {
+          return intToMarathiWords(parseInt(n, 10)) + " छेद " + intToMarathiWords(parseInt(d, 10));
+        });
+        // Temperature & Percentages
+        txt = txt.replace(/°C/gi, " अंश सेल्सिअस ");
+        txt = txt.replace(/%/g, " टक्के ");
+        // Integers
+        txt = txt.replace(/\d+/g, (m) => intToMarathiWords(parseInt(m, 10)));
+        return txt.replace(/\s+/g, " ").trim();
+      }
+
+      // 2. SCIENCE TOPICS & GRADE LABELS
+      const TOPICS = [
+        { id: "bio", title: "सजीव सृष्टी व वनस्पती", symbol: "🌱", grad: "grad-bio", desc: "वनस्पतींचे अवयव, प्रकाशसंश्लेषण, प्राणी व त्यांचे अधिवास" },
+        { id: "body", title: "मानवी शरीर व आरोग्य", symbol: "🫀", grad: "grad-body", desc: "ज्ञानेंद्रिये, पचनसंस्था, रक्ताभिसरण, जीवनसत्त्वे व स्वच्छता" },
+        { id: "matter", title: "पदार्थ, हवा, पाणी व ऊर्जा", symbol: "💧", grad: "grad-matter", desc: "स्थायू-द्रव-वायू अवस्था, जलचक्र, हवा व ऊर्जेचे स्रोत" },
+        { id: "force", title: "बल, गती, प्रकाश व ध्वनी", symbol: "⚡", grad: "grad-force", desc: "गुरुत्वाकर्षण, चुंबक, सावल्या, आरसे व ध्वनीचे प्रसारण" },
+        { id: "earth", title: "पृथ्वी, अवकाश व पर्यावरण", symbol: "🌍", grad: "grad-earth", desc: "सूर्यमाला, दिवस-रात्र, ऋतू, मृदा व पर्यावरण संवर्धन" },
+        { id: "daily", title: "दैनंदिन जीवनातील विज्ञान व उपकरणे", symbol: "🔬", grad: "grad-daily", desc: "सूक्ष्मदर्शक, तापमापी, शेती विज्ञान व आधुनिक तंत्रज्ञान" }
+      ];
+
+      const GRADE_LABELS = {
+        1: "इयत्ता १ ली पातळी (खूप सोपे)",
+        2: "इयत्ता २ री पातळी (सोपे)",
+        3: "इयत्ता ३ री पातळी (प्राथमिक)",
+        4: "इयत्ता ४ थी पातळी (मध्यम)",
+        5: "इयत्ता ५ वी पातळी (सराव स्तर)",
+        6: "इयत्ता ६ वी पातळी (प्रगत स्तर)",
+        7: "इयत्ता ७ वी पातळी (कठीण स्तर)",
+        8: "इयत्ता ८ वी पातळी (तज्ज्ञ स्तर)"
+      };
+
+      const BADGES = [
+        { id: "b1", icon: "🌱", name: "विज्ञान अंकुर", req: "१ बरोबर उत्तर", check: s => s.totalCorrect >= 1 },
+        { id: "b2", icon: "🧪", name: "प्रयोगवीर", req: "सलग ३ बरोबर", check: s => s.bestStreak >= 3 },
+        { id: "b3", icon: "⭐", name: "विज्ञान तारा", req: "५० गुण मिळवा", check: s => s.score >= 50 },
+        { id: "b4", icon: "🔭", name: "शोधकर्ता", req: "स्तर ४ गाठा", check: s => s.maxLevel >= 4 },
+        { id: "b5", icon: "👑", name: "विज्ञान सम्राट", req: "स्तर ७ गाठा", check: s => s.maxLevel >= 7 },
+        { id: "b6", icon: "🏆", name: "प्रदर्शन चॅम्पियन", req: "१५० गुण मिळवा", check: s => s.score >= 150 }
+      ];
+
+      // 3. COMPREHENSIVE MARATHI SCIENCE QUESTION BANK (LEVELS 1 TO 8 FOR ALL 6 TOPICS)
+      const QUESTION_BANK = {
+        bio: [
+          { lvl: 1, emoji: "🌳", q: "झाडाचा कोणता भाग जमिनीच्या आत वाढतो आणि पाणी शोषून घेतो?", opts: ["मूळ", "पान", "फूल", "फळ"], ans: "मूळ", hint: "झाडाची मुळे मातीत घट्ट धरून ठेवतात आणि जमिनीतून पाणी व क्षार शोषून घेतात." },
+          { lvl: 1, emoji: "🐄", q: "खालीलपैकी कोणता पाळीव प्राणी आपल्याला दूध देतो?", opts: ["गाय", "वाघ", "कावळा", "साप"], ans: "गाय", hint: "गाय, म्हैस आणि शेळी हे पाळीव प्राणी आपल्याला पौष्टिक दूध देतात." },
+          { lvl: 2, emoji: "🌻", q: "सूर्यफुलाचे फूल नेहमी कोणत्या दिशेला तोंड करून वळते?", opts: ["सूर्याच्या दिशेला", "जमिनीकडे", "उत्तरेकडे", "दक्षिणेकडे"], ans: "सूर्याच्या दिशेला", hint: "सूर्यफूल दिवसभर सूर्याच्या प्रकाशाच्या दिशेने वळते, म्हणून त्याला सूर्यफूल म्हणतात." },
+          { lvl: 2, emoji: "🐸", q: "जमिनीवर आणि पाण्यात असे दोन्ही ठिकाणी राहणारा प्राणी कोणता?", opts: ["बेडूक", "मासा", "चिमणी", "हत्ती"], ans: "बेडूक", hint: "बेडूक आणि कासव हे उभयचर प्राणी आहेत; ते पाण्यात व जमिनीवर राहू शकतात." },
+          { lvl: 3, emoji: "🍃", q: "वनस्पतींची पाने हिरव्या रंगाची कशामुळे दिसतात?", opts: ["हरितद्रव्य (Chlorophyll)", "पाणी", "माती", "हवा"], ans: "हरितद्रव्य (Chlorophyll)", hint: "पानांमध्ये 'हरितद्रव्य' नावाचा घटक असतो, त्यामुळे पाने हिरवी दिसतात." },
+          { lvl: 3, emoji: "🐝", q: "फुलांमधील गोड मकरंद गोळा करून मध कोण तयार करते?", opts: ["मधमाशी", "फुलपाखरू", "मुंगी", "कोळी"], ans: "मधमाशी", hint: "मधमाश्या फुलांमधील रस गोळा करून पोळ्यात मध साठवतात आणि परागीभवनास मदत करतात." },
+          { lvl: 4, emoji: "☀️", q: "वनस्पती सूर्यप्रकाशाच्या मदतीने स्वतःचे अन्न तयार करतात, या क्रियेला काय म्हणतात?", opts: ["प्रकाशसंश्लेषण", "बाष्पीभवन", "श्वसन", "अंकुरण"], ans: "प्रकाशसंश्लेषण", hint: "सूर्यप्रकाश, पाणी आणि कार्बन डायऑक्साइड वापरून अन्न तयार करण्याच्या प्रक्रियेला प्रकाशसंश्लेषण म्हणतात." },
+          { lvl: 4, emoji: "🌵", q: "वाळवंटात वाढणाऱ्या निवडुंगाचे काटे हे कशाचे रूपांतर असते?", opts: ["पानांचे", "मुळांचे", "फुलांचे", "बियांचे"], ans: "पानांचे", hint: "वाळवंटात पाण्याचे बाष्पीभवन कमी व्हावे म्हणून निवडुंगाच्या पानांचे काट्यांत रूपांतर झालेले असते." },
+          { lvl: 5, emoji: "🌾", q: "कडधान्यांच्या (उदा. तूर, हरभरा) मुळांवरील गाठींमध्ये कोणते जिवाणू नायट्रोजन स्थिरीकरण करतात?", opts: ["रायझोबियम", "लॅक्टोबॅसिलस", "अमीबा", "किण्व"], ans: "रायझोबियम", hint: "रायझोबियम जिवाणू हवेतील नायट्रोजन शोषून जमिनीची सुपीकता वाढवतात." },
+          { lvl: 6, emoji: "🫁", q: "पानांवरील सूक्ष्म छिद्रांना (ज्याद्वारे वायूंची देवाणघेवाण होते) काय म्हणतात?", opts: ["पर्णरंध्रे (Stomata)", "मुळके", "खोड", "परागण"], ans: "पर्णरंध्रे (Stomata)", hint: "पानांच्या पृष्ठभागावर असलेल्या सूक्ष्म छिद्रांना पर्णरंध्रे म्हणतात." },
+          { lvl: 7, emoji: "🧬", q: "सजीवांच्या रचनेचा आणि कार्याचा सर्वात लहान मूलभूत घटक कोणता?", opts: ["पेशी (Cell)", "ऊती", "अवयव", "हाड"], ans: "पेशी (Cell)", hint: "सर्व वनस्पती व प्राणी सूक्ष्म पेशींपासून बनलेले असतात; पेशी हा सजीवांचा मूलभूत घटक आहे." },
+          { lvl: 8, emoji: "🌿", q: "वनस्पती पेशीमध्ये असते पण प्राणी पेशीमध्ये नसते असे आवरण कोणते?", opts: ["पेशीभित्तिका (Cell Wall)", "केंद्रक", "पेशीद्रव्य", "तंतुकणिका"], ans: "पेशीभित्तिका (Cell Wall)", hint: "वनस्पती पेशीभोवती सेल्युलोजपासून बनलेली मजबूत पेशीभित्तिका असते." }
+        ],
+
+        body: [
+          { lvl: 1, emoji: "👀", q: "आपल्याला आजूबाजूचे रंग आणि वस्तू पाहण्यासाठी कोणते ज्ञानेंद्रिय मदत करते?", opts: ["डोळे", "कान", "नाक", "जीभ"], ans: "डोळे", hint: "डोळे, कान, नाक, जीभ आणि त्वचा ही आपली पाच ज्ञानेंद्रिये आहेत; डोळ्यांनी आपण पाहतो." },
+          { lvl: 1, emoji: "🦷", q: "दात निरोगी आणि मजबूत राहण्यासाठी दिवसातून किती वेळा दात घासावेत?", opts: ["२ वेळा (सकाळी व रात्री)", "फक्त रविवारी", "कधीच नाही", "महिनातून एकदा"], ans: "२ वेळा (सकाळी व रात्री)", hint: "सकाळी उठल्यावर आणि रात्री झोपण्यापूर्वी दात स्वच्छ घासल्याने दात किडत नाहीत." },
+          { lvl: 2, emoji: "🦴", q: "आपली हाडे आणि दात मजबूत होण्यासाठी आहारात कोणते खनिज आवश्यक असते?", opts: ["कॅल्शियम", "मीठ", "साखर", "तेल"], ans: "कॅल्शियम", hint: "दूध, नाचणी, पालेभाज्या यांतून कॅल्शियम मिळते, ज्यामुळे हाडे मजबूत होतात." },
+          { lvl: 2, emoji: "🧼", q: "जेवणापूर्वी आणि शौचालयानंतर साबणाने हात स्वच्छ धुतल्याने काय होते?", opts: ["रोगजंतू नष्ट होतात", "हात दुखतात", "भूक लागत नाही", "झोप येते"], ans: "रोगजंतू नष्ट होतात", hint: "स्वच्छ हात धुतल्याने हातावरील सूक्ष्म जंतू निघून जातात व आपण आजारी पडत नाही." },
+          { lvl: 3, emoji: "🫀", q: "आपल्या संपूर्ण शरीराला रक्ताचा पुरवठा करणारा महत्त्वाचा अवयव कोणता?", opts: ["हृदय", "जठर", "मूत्रपिंड", "यकृत"], ans: "हृदय", hint: "हृदय पंपासारखे कार्य करून रक्तवाहिन्यांद्वारे शरीराच्या सर्व भागांना रक्त पोहोचवते." },
+          { lvl: 3, emoji: "🍊", q: "आवळा, लिंबू आणि संत्री या आंबट फळांमधून कोणते जीवनसत्त्व भरपूर मिळते?", opts: ["जीवनसत्त्व 'क' (Vitamin C)", "जीवनसत्त्व 'ड'", "जीवनसत्त्व 'अ'", "जीवनसत्त्व 'के'"], ans: "जीवनसत्त्व 'क' (Vitamin C)", hint: "जीवनसत्त्व 'क' मुळे हिरड्या निरोगी राहतात आणि रोगप्रतिकारक शक्ती वाढते." },
+          { lvl: 4, emoji: "☀️", q: "सकाळच्या कोवळ्या सूर्यप्रकाशामुळे आपल्या त्वचेमध्ये कोणते जीवनसत्त्व तयार होते?", opts: ["जीवनसत्त्व 'ड' (Vitamin D)", "जीवनसत्त्व 'अ'", "जीवनसत्त्व 'ब'", "जीवनसत्त्व 'क'"], ans: "जीवनसत्त्व 'ड' (Vitamin D)", hint: "सूर्यप्रकाशामुळे शरीरात जीवनसत्त्व 'ड' तयार होते, जे हाडांच्या वाढीसाठी गरजेचे असते." },
+          { lvl: 5, emoji: "🫁", q: "आपण श्वास घेताना हवेतील कोणता वायू शरीरात घेतो?", opts: ["ऑक्सिजन", "कार्बन डायऑक्साइड", "नायट्रोजन", "हायड्रोजन"], ans: "ऑक्सिजन", hint: "फुफ्फुसांद्वारे आपण ऑक्सिजन आत घेतो आणि कार्बन डायऑक्साइड बाहेर सोडतो." },
+          { lvl: 6, emoji: "🩸", q: "रक्ताला लाल रंग कशामुळे प्राप्त होतो?", opts: ["हिमोग्लोबिन", "कॅल्शियम", "पाणी", "प्रथिने"], ans: "हिमोग्लोबिन", hint: "रक्तातील तांबड्या पेशींमध्ये लोहयुक्त 'हिमोग्लोबिन' असते, त्यामुळे रक्त लाल दिसते." },
+          { lvl: 7, emoji: "🧠", q: "प्रौढ निरोगी माणसाच्या शरीराचे सामान्य तापमान किती असते?", opts: ["३७ °C (९८.६ °F)", "१०० °C", "० °C", "५० °C"], ans: "३७ °C (९८.६ °F)", hint: "निरोगी मानवी शरीराचे सामान्य तापमान ३७ अंश सेल्सिअस किंवा ९८.६ अंश फॅरनहाइट असते." },
+          { lvl: 8, emoji: "🧬", q: "प्रौढ मानवी सांगाड्यात एकूण किती हाडे असतात?", opts: ["२०६", "१००", "३५०", "५०६"], ans: "२०६", hint: "प्रौढ मानवी शरीराच्या अस्थिसंस्थेत एकूण २०६ हाडे असतात." }
+        ],
+
+        matter: [
+          { lvl: 1, emoji: "🧊", q: "पाणी खूप थंड केल्यावर (गोठल्यावर) त्याचे कशात रूपांतर होते?", opts: ["बर्फ", "वाफ", "धूर", "माती"], ans: "बर्फ", hint: "पाणी ० अंश सेल्सिअस तापमानाला गोठून घट्ट बर्फ तयार होतो." },
+          { lvl: 1, emoji: "💨", q: "फुग्यात हवा भरल्यावर फुगा मोठा होतो, यावरून हवेला काय असते हे समजते?", opts: ["जागा व्यापते", "रंग असतो", "चव असते", "वास असतो"], ans: "जागा व्यापते", hint: "हवा दिसत नसली तरी ती जागा व्यापते आणि तिला वजनही असते." },
+          { lvl: 2, emoji: "🌧️", q: "सूर्याच्या उष्णतेने नद्या व समुद्राच्या पाण्याची वाफ होऊन वर जाण्याच्या क्रियेला काय म्हणतात?", opts: ["बाष्पीभवन", "संघनन", "गोठण", "वितळणे"], ans: "बाष्पीभवन", hint: "उष्णतेमुळे पाण्याचे वाफेत रूपांतर होण्याच्या क्रियेला बाष्पीभवन म्हणतात." },
+          { lvl: 3, emoji: "🧂", q: "खालीलपैकी कोणता पदार्थ पाण्यात पूर्णपणे विरघळतो?", opts: ["मीठ", "वाळू", "खडूची पूड", "लाकडी भुसा"], ans: "मीठ", hint: "मीठ आणि साखर पाण्यात पूर्ण विरघळणारे (विद्राव्य) पदार्थ आहेत." },
+          { lvl: 4, emoji: "🌬️", q: "पृथ्वीवरील हवेत सर्वात जास्त प्रमाण कोणत्या वायूचे असते?", opts: ["नायट्रोजन (७८%)", "ऑक्सिजन (२१%)", "कार्बन डायऑक्साइड", "हायड्रोजन"], ans: "नायट्रोजन (७८%)", hint: "हवेत नायट्रोजन ७८% आणि ऑक्सिजन २१% इतका असतो." },
+          { lvl: 5, emoji: "🔥", q: "पदार्थ जळण्यासाठी (ज्वलनासाठी) हवेतील कोणता वायू आवश्यक असतो?", opts: ["ऑक्सिजन", "नायट्रोजन", "हीलियम", "आर्गॉन"], ans: "ऑक्सिजन", hint: "ऑक्सिजन ज्वलनास मदत करतो; ऑक्सिजनशिवाय आग पेटू शकत नाही." },
+          { lvl: 6, emoji: "☀️", q: "सूर्यापासून मिळणारी ऊर्जा ही कोणत्या प्रकारची ऊर्जा आहे?", opts: ["सौर ऊर्जा (अक्षय ऊर्जा)", "जीवाश्म इंधन", "अणुऊर्जा", "रासायनिक ऊर्जा"], ans: "सौर ऊर्जा (अक्षय ऊर्जा)", hint: "सौर ऊर्जा कधीही न संपणारी आणि प्रदूषणरहित अक्षय ऊर्जा आहे." },
+          { lvl: 7, emoji: "🌡️", q: "शुद्ध पाण्याचा उत्कलनांक (उकळण्याचा बिंदू) किती असतो?", opts: ["१०० °C", "० °C", "३७ °C", "५० °C"], ans: "१०० °C", hint: "सामान्य दाबाखाली शुद्ध पाणी १०० अंश सेल्सिअस तापमानाला उकळते." },
+          { lvl: 8, emoji: "⚗️", q: "खाण्याच्या मिठाचे शास्त्रीय रासायनिक नाव काय आहे?", opts: ["सोडियम क्लोराईड", "कॅल्शियम कार्बोनेट", "सोडियम बायकार्बोनेट", "पोटॅशियम क्लोराईड"], ans: "सोडियम क्लोराईड", hint: "खाण्याचे मीठ म्हणजे सोडियम आणि क्लोरीन यांच्या संयोगातून बनलेले सोडियम क्लोराईड होय." }
+        ],
+
+        force: [
+          { lvl: 1, emoji: "🍎", q: "झाडावरून पिकलेले फळ तुटल्यावर नेहमी कोणत्या दिशेला पडते?", opts: ["खाली जमिनीकडे", "वर आकाशाकडे", "बाजूला", "हवेत तरंगते"], ans: "खाली जमिनीकडे", hint: "पृथ्वीच्या गुरुत्वाकर्षण बलामुळे प्रत्येक वस्तू खाली जमिनीकडे खेचली जाते." },
+          { lvl: 1, emoji: "🔦", q: "प्रकाश सरळ रेषेत प्रवास करतो, याचा पुरावा आपल्याला कशावरून मिळतो?", opts: ["सावली पडण्यावरून", "वाऱ्यावरून", "पावसावरून", "थंडीवरून"], ans: "सावली पडण्यावरून", hint: "प्रकाशाच्या मार्गात अपारदर्शक वस्तू आल्यास प्रकाश त्यातून आरपार जात नाही व सावली पडते." },
+          { lvl: 2, emoji: "🧲", q: "चुंबक खालीलपैकी कोणत्या वस्तूला स्वतःकडे आकर्षित करतो?", opts: ["लोखंडी खिळा", "लाकडी पेन्सिल", "रबराचा तुकडा", "कागद"], ans: "लोखंडी खिळा", hint: "चुंबक लोखंड, निकेल आणि कोबाल्ट यांसारख्या चुंबकीय पदार्थांना आकर्षित करतो." },
+          { lvl: 3, emoji: "🧭", q: "मुक्तपणे टांगलेला चुंबक नेहमी कोणत्या दिशांना स्थिर राहतो?", opts: ["दक्षिण-उत्तर", "पूर्व-पश्चिम", "ईशान्य-नैऋत्य", "वायव्य-आग्नेय"], ans: "दक्षिण-उत्तर", hint: "चुंबकाचे दोन ध्रुव नेहमी पृथ्वीच्या दक्षिण आणि उत्तर दिशांना स्थिर राहतात." },
+          { lvl: 4, emoji: "🌈", q: "पावसाळ्यात सूर्याच्या विरुद्ध दिशेला दिसणाऱ्या इंद्रधनुष्यात एकूण किती रंग असतात?", opts: ["७ रंग", "३ रंग", "५ रंग", "१० रंग"], ans: "७ रंग", hint: "तांबडा, नारिंगी, पिवळा, हिरवा, निळा, पारवा आणि जांभळा (तानापिहिनिपाजा) असे ७ रंग असतात." },
+          { lvl: 5, emoji: "🔔", q: "शाळेची घंटा वाजवल्यावर आपल्याला आवाज ऐकू येतो, कारण घंटेत काय निर्माण होते?", opts: ["कंपने (Vibrations)", "उष्णता", "चुंबकत्व", "प्रकाश"], ans: "कंपने (Vibrations)", hint: "कोणत्याही वस्तूच्या कंपनांमुळे ध्वनी निर्माण होतो." },
+          { lvl: 6, emoji: "🚀", q: "ध्वनीचे प्रसारण खालीलपैकी कशातून होऊ शकत नाही?", opts: ["निर्वात पोकळी (Vacuum)", "हवा", "पाणी", "लोखंड"], ans: "निर्वात पोकळी (Vacuum)", hint: "ध्वनीच्या प्रसारणासाठी माध्यमाची गरज असते; निर्वात पोकळीतून ध्वनी प्रवास करू शकत नाही." },
+          { lvl: 7, emoji: "🪞", q: "सपाट आरशात आपली प्रतिमा कशी दिसते?", opts: ["सुलट पण बाजू उलटलेली", "पूर्ण उलटी", "खूप लहान", "खूप मोठी"], ans: "सुलट पण बाजू उलटलेली", hint: "सपाट आरशात उजवी बाजू डावीकडे व डावी बाजू उजवीकडे (पार्श्व व्युत्क्रम) दिसते." },
+          { lvl: 8, emoji: "⚖️", q: "आंतरराष्ट्रीय पद्धतीत (SI) बलाचे (Force) एकक कोणते आहे?", opts: ["न्यूटन (Newton)", "मीटर", "किलोग्रॅम", "सेकंद"], ans: "न्यूटन (Newton)", hint: "सर आयझॅक न्यूटन यांच्या सन्मानार्थ बलाचे SI एकक 'न्यूटन' ठेवण्यात आले आहे." }
+        ],
+
+        earth: [
+          { lvl: 1, emoji: "☀️", q: "आपल्याला दिवसा प्रकाश आणि उष्णता कोणापासून मिळते?", opts: ["सूर्य", "चंद्र", "तारे", "ढग"], ans: "सूर्य", hint: "सूर्य हा पृथ्वीवरील ऊर्जेचा आणि प्रकाशाचा मुख्य स्रोत आहे." },
+          { lvl: 1, emoji: "🌙", q: "रात्री आकाशात चंद्राचा पूर्ण गोल आकार कोणत्या दिवशी दिसतो?", opts: ["पौर्णिमा", "अमावस्या", "एकादशी", "चतुर्थी"], ans: "पौर्णिमा", hint: "पौर्णिमेला चंद्र पूर्ण गोल दिसतो, तर अमावस्येला चंद्र दिसत नाही." },
+          { lvl: 2, emoji: "🌍", q: "पृथ्वीवर दिवस आणि रात्र कशामुळे होतात?", opts: ["पृथ्वीच्या परिवलनामुळे", "पावसामुळे", "वाऱ्यामुळे", "चंद्राच्या फिरण्यामुळे"], ans: "पृथ्वीच्या परिवलनामुळे", hint: "पृथ्वी स्वतःच्या अक्षाभोवती २४ तासांत एक फेरी पूर्ण करते (परिवलन), त्यामुळे दिवस-रात्र होतात." },
+          { lvl: 3, emoji: "🪐", q: "आपल्या सूर्यमालेत सूर्याभोवती फिरणारे एकूण किती ग्रह आहेत?", opts: ["८ ग्रह", "५ ग्रह", "१२ ग्रह", "१५ ग्रह"], ans: "८ ग्रह", hint: "बुध, शुक्र, पृथ्वी, मंगळ, गुरू, शनि, युरेनस आणि नेपच्यून असे ८ ग्रह आहेत." },
+          { lvl: 4, emoji: "🛰️", q: "पृथ्वीचा एकमेव नैसर्गिक उपग्रह कोणता आहे?", opts: ["चंद्र", "मंगळ", "शुक्र", "सूर्य"], ans: "चंद्र", hint: "चंद्र पृथ्वीभोवती प्रदक्षिणा घालतो; तो पृथ्वीचा एकमेव नैसर्गिक उपग्रह आहे." },
+          { lvl: 5, emoji: "🌱", q: "झाडे लावल्यामुळे जमिनीची धूप थांबते, कारण मुळे कशाला धरून ठेवतात?", opts: ["मातीच्या कणांना", "ढगांना", "दगडांना", "वाऱ्याला"], ans: "मातीच्या कणांना", hint: "वृक्षारोपणामुळे मुळे माती घट्ट धरून ठेवतात आणि पुरामुळे होणारी जमिनीची धूप थांबते." },
+          { lvl: 6, emoji: "🛡️", q: "सूर्याच्या अतिनील (UV) किरणांपासून पृथ्वीवरील सजीवांचे रक्षण कोणता थर करतो?", opts: ["ओझोन थर (Ozone Layer)", "ढगांचा थर", "धुळीचा थर", "वाफेचा थर"], ans: "ओझोन थर (Ozone Layer)", hint: "वातावरणातील ओझोन वायूचा थर घातक अतिनील किरणांना शोषून घेतो." },
+          { lvl: 7, emoji: "🌌", q: "सूर्यमालेतील सर्वात मोठा ग्रह कोणता आहे?", opts: ["गुरू (Jupiter)", "पृथ्वी", "बुध", "मंगळ"], ans: "गुरू (Jupiter)", hint: "गुरू हा सूर्यमालेतील आकाराने सर्वात मोठा ग्रह आहे." },
+          { lvl: 8, emoji: "♻️", q: "खालीलपैकी कोणता कचरा मातीत नैसर्गिकरीत्या कुजून त्याचे खत तयार होते?", opts: ["भाजीपाल्याची देठे व पालापाचोळा", "प्लॅस्टिक पिशवी", "काचेचे तुकडे", "लोखंडी खिळे"], ans: "भाजीपाल्याची देठे व पालापाचोळा", hint: "ओला कचरा जैवविघटनशील असतो; त्यापासून उत्तम सेंद्रिय कंपोस्ट खत बनते." }
+        ],
+
+        daily: [
+          { lvl: 1, emoji: "🌡️", q: "आपल्याला ताप आल्यावर शरीराचे तापमान मोजण्यासाठी कोणते उपकरण वापरतात?", opts: ["तापमापी (Thermometer)", "तराजू", "मोजपट्टी", "घड्याळ"], ans: "तापमापी (Thermometer)", hint: "वैद्यकीय तापमापीच्या साहाय्याने शरीराचे तापमान अचूक मोजले जाते." },
+          { lvl: 1, emoji: "🚲", q: "सायकलच्या चाकाचा आकार कसा असतो ज्यामुळे ती सहज पुढे सरकते?", opts: ["वर्तुळाकार (गोल)", "चौकोनी", "त्रिकोणी", "षटकोनी"], ans: "वर्तुळाकार (गोल)", hint: "चाक गोल असल्यामुळे घर्षण कमी होते आणि वाहन सहज पुढे जाते." },
+          { lvl: 2, emoji: "🥛", q: "दुधाचे रूपांतर दह्यामध्ये होण्यासाठी कोणता उपयुक्त सूक्ष्मजीव मदत करतो?", opts: ["लॅक्टोबॅसिलस जिवाणू", "विषाणू", "बुरशी", "शैवाल"], ans: "लॅक्टोबॅसिलस जिवाणू", hint: "लॅक्टोबॅसिलस हे उपयुक्त जिवाणू दुधातील शर्करेचे रूपांतर लॅक्टिक आम्लात करून दही बनवतात." },
+          { lvl: 3, emoji: "🔬", q: "डोळ्यांना न दिसणारे अत्यंत सूक्ष्म जीव पाहण्यासाठी कोणते उपकरण वापरतात?", opts: ["सूक्ष्मदर्शक (Microscope)", "दुर्बीण", "भिंग", "चष्मा"], ans: "सूक्ष्मदर्शक (Microscope)", hint: "प्रयोगशाळेत सूक्ष्मदर्शकाच्या साहाय्याने पेशी व जिवाणू अनेक पटींनी मोठे करून पाहता येतात." },
+          { lvl: 4, emoji: "🌧️", q: "पावसाचे पाणी मोजण्यासाठी हवामान खात्यात कोणते उपकरण वापरतात?", opts: ["पर्जन्यमापक (Rain Gauge)", "वायुभारमापक", "दिशादर्शक", "वेगमापक"], ans: "पर्जन्यमापक (Rain Gauge)", hint: "पर्जन्यमापकाच्या साहाय्याने एका दिवसात पडलेला पाऊस मिलिमीटरमध्ये मोजला जातो." },
+          { lvl: 5, emoji: "🚜", q: "शेतात पाण्याची बचत करण्यासाठी पिकांच्या मुळाशी थेंबथेंब पाणी देणाऱ्या पद्धतीला काय म्हणतात?", opts: ["ठिबक सिंचन", "पाट पाणी", "पूर सिंचन", "कालवा"], ans: "ठिबक सिंचन", hint: "ठिबक सिंचनामुळे पाण्याची मोठी बचत होते आणि पिकांच्या मुळांना थेट पाणी मिळते." },
+          { lvl: 6, emoji: "🔋", q: "विजेरी (Torch) मधील सेलमध्ये कोणत्या ऊर्जेचे रूपांतर विद्युत ऊर्जेत होते?", opts: ["रासायनिक ऊर्जा", "पवन ऊर्जा", "जल ऊर्जा", "ध्वनी ऊर्जा"], ans: "रासायनिक ऊर्जा", hint: "विद्युत घटामध्ये (Cell) साठवलेल्या रासायनिक ऊर्जेचे रूपांतर विद्युत ऊर्जेत होते." },
+          { lvl: 7, emoji: "🔭", q: "आकाशातील दूरवरचे ग्रह आणि तारे जवळून पाहण्यासाठी कोणते उपकरण वापरतात?", opts: ["खगोलीय दुर्बीण (Telescope)", "सूक्ष्मदर्शक", "तापमापी", "पेरिस्कोप"], ans: "खगोलीय दुर्बीण (Telescope)", hint: "खगोलीय दुर्बिणीच्या मदतीने चंद्र, ग्रह व तारे यांचे निरीक्षण केले जाते." },
+          { lvl: 8, emoji: "🚀", q: "भारताची अंतराळ संशोधन करणारी मुख्य संस्था कोणती आहे?", opts: ["इस्रो (ISRO)", "नासा (NASA)", "जाक्सा (JAXA)", "सर्न (CERN)"], ans: "इस्रो (ISRO)", hint: "ISRO (भारतीय अंतराळ संशोधन संस्था) ने चांद्रयान आणि मंगळयान यांसारख्या यशस्वी मोहिमा राबवल्या आहेत." }
+        ]
+      };
+
+      // 4. STATE
+      const state = {
+        useDevanagari: true,
+        soundOn: true,
+        score: 0,
+        totalCorrect: 0,
+        streak: 0,
+        bestStreak: 0,
+        wrongInRow: 0,
+        currentTopic: null,
+        topicLevels: { bio: 1, body: 1, matter: 1, force: 1, earth: 1, daily: 1 },
+        usedIndices: { bio: [], body: [], matter: [], force: [], earth: [], daily: [] },
+        qCount: 0,
+        currentQ: null,
+        answered: false,
+        a11y: { tts: false, hc: false, lt: false, rm: false }
+      };
+
+      function fmtNum(str) {
+        const s = String(str);
+        if (!state.useDevanagari) return devToAscii(s);
+        return s.replace(/[0-9]/g, d => DEV_DIGITS[parseInt(d, 10)]);
+      }
+
+      // 5. WEB AUDIO & MARATHI TTS
+      let audioCtx = null;
+      function playTone(type) {
+        if (!state.soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+          if (type === "win") {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+              gain.gain.setValueAtTime(0.16, now + idx * 0.08);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + idx * 0.08);
+              osc.stop(now + idx * 0.08 + 0.26);
+            });
+          } else if (type === "wrong") {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.linearRampToValueAtTime(150, now + 0.28);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.31);
+          } else {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(520, now);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          }
+        } catch (e) {}
+      }
+
+      let preferredMarathiVoice = null;
+      function loadMarathiVoice() {
+        if (!("speechSynthesis" in window)) return;
+        const voices = window.speechSynthesis.getVoices();
+        preferredMarathiVoice =
+          voices.find(v => v.lang && v.lang.toLowerCase().includes("mr")) ||
+          voices.find(v => v.name && v.name.toLowerCase().includes("marathi")) ||
+          voices.find(v => v.lang && v.lang.toLowerCase().includes("hi-in")) ||
+          null;
+      }
+      if ("speechSynthesis" in window) {
+        loadMarathiVoice();
+        window.speechSynthesis.onvoiceschanged = loadMarathiVoice;
+      }
+
+      function speakMarathi(rawText, force = false) {
+        if (!force && !state.a11y.tts) return;
+        if (!("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const spokenText = convertTextToMarathiSpeech(rawText);
+          const utter = new SpeechSynthesisUtterance(spokenText);
+          utter.lang = "mr-IN";
+          if (preferredMarathiVoice) utter.voice = preferredMarathiVoice;
+          utter.rate = 0.92;
+          utter.pitch = 1.02;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      // 6. CONFETTI ENGINE WITH INSTANT CLEAR ON NEXT QUESTION
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      let confettiParticles = [];
+      let confettiRaf = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      function clearConfetti() {
+        confettiParticles = [];
+        if (confettiRaf) {
+          cancelAnimationFrame(confettiRaf);
+          confettiRaf = null;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      function launchConfetti() {
+        if (state.a11y.rm) return;
+        clearConfetti();
+        const colors = ["#10b981", "#0284c7", "#f59e0b", "#ec4899", "#8b5cf6", "#ef4444"];
+        for (let i = 0; i < 65; i++) {
+          confettiParticles.push({
+            x: canvas.width * (0.2 + Math.random() * 0.6),
+            y: canvas.height * 0.42,
+            vx: (Math.random() - 0.5) * 12,
+            vy: -Math.random() * 11 - 3,
+            size: Math.random() * 7 + 5,
+            color: colors[i % colors.length],
+            rot: Math.random() * 360,
+            vrot: (Math.random() - 0.5) * 12
+          });
+        }
+        function step() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiParticles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.36;
+            p.rot += p.vrot;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          });
+          confettiParticles = confettiParticles.filter(p => p.y < canvas.height + 20);
+          if (confettiParticles.length > 0) {
+            confettiRaf = requestAnimationFrame(step);
+          } else {
+            confettiRaf = null;
+          }
+        }
+        confettiRaf = requestAnimationFrame(step);
+      }
+
+      // 7. ADAPTIVE SCIENCE QUESTION SELECTOR (NO REPETITION)
+      function pickQuestionForLevel(topicId, level) {
+        const bank = QUESTION_BANK[topicId];
+        const used = state.usedIndices[topicId];
+
+        // Prefer questions matching current level (or +/-1) not recently asked
+        let candidates = bank
+          .map((item, idx) => ({ item, idx }))
+          .filter(x => Math.abs(x.item.lvl - level) <= 1 && !used.includes(x.idx));
+
+        if (candidates.length === 0) {
+          candidates = bank
+            .map((item, idx) => ({ item, idx }))
+            .filter(x => !used.includes(x.idx));
+        }
+
+        if (candidates.length === 0) {
+          state.usedIndices[topicId] = [];
+          candidates = bank
+            .map((item, idx) => ({ item, idx }))
+            .filter(x => Math.abs(x.item.lvl - level) <= 1);
+          if (candidates.length === 0) {
+            candidates = bank.map((item, idx) => ({ item, idx }));
+          }
+        }
+
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        state.usedIndices[topicId].push(chosen.idx);
+
+        const shuffledOpts = [...chosen.item.opts].sort(() => Math.random() - 0.5);
+        return {
+          emoji: chosen.item.emoji,
+          text: chosen.item.q,
+          options: shuffledOpts,
+          ansStr: chosen.item.ans,
+          hint: chosen.item.hint
+        };
+      }
+
+      // 8. RENDER FUNCTIONS
+      function updateHeaderUI() {
+        const curLvl = state.currentTopic
+          ? state.topicLevels[state.currentTopic]
+          : Math.max(...Object.values(state.topicLevels));
+        document.getElementById("hdr-level").textContent = fmtNum(curLvl);
+        document.getElementById("hdr-score").textContent = fmtNum(state.score);
+        document.getElementById("script-label").textContent = state.useDevanagari ? "१२३" : "123";
+        document.getElementById("btn-sound").textContent = state.soundOn ? "🔊 आवाज" : "🔇 शांत";
+
+        const maxLevel = Math.max(...Object.values(state.topicLevels));
+        const unlockedCount = BADGES.filter(b => b.check({ ...state, maxLevel })).length;
+        document.getElementById("hdr-badge-count").textContent = fmtNum(unlockedCount);
+
+        const anyA11y = state.a11y.tts || state.a11y.hc || state.a11y.lt || state.a11y.rm;
+        document.getElementById("a11y-dot").classList.toggle("active", anyA11y);
+      }
+
+      function renderHome() {
+        const grid = document.getElementById("topics-grid");
+        grid.innerHTML = "";
+        TOPICS.forEach(t => {
+          const lvl = state.topicLevels[t.id];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `topic-card ${t.grad}`;
+          btn.innerHTML = `
+            <div class="card-top">
+              <div class="card-symbol">${t.symbol}</div>
+              <span class="card-lvl-pill">स्तर ${fmtNum(lvl)}/८</span>
+            </div>
+            <div class="card-mid">
+              <div class="card-title">${t.title}</div>
+              <div class="card-desc">${t.desc}</div>
+            </div>
+            <div class="card-bot">
+              <span>सराव सुरू करा</span>
+              <span>➔</span>
+            </div>
+          `;
+          btn.addEventListener("click", () => startTopic(t.id));
+          grid.appendChild(btn);
+        });
+        updateHeaderUI();
+      }
+
+      function loadNextQuestion() {
+        clearConfetti();
+        state.answered = false;
+        state.qCount += 1;
+        const topicId = state.currentTopic;
+        const lvl = state.topicLevels[topicId];
+        state.currentQ = pickQuestionForLevel(topicId, lvl);
+
+        document.getElementById("prac-level").textContent = fmtNum(lvl);
+        document.getElementById("prac-grade-label").textContent = GRADE_LABELS[lvl];
+        document.getElementById("prac-progress-fill").style.width = `${(lvl / 8) * 100}%`;
+        document.getElementById("prac-qnum").textContent = fmtNum(state.qCount);
+        document.getElementById("prac-streak").textContent = fmtNum(state.streak);
+
+        document.getElementById("q-emoji").textContent = state.currentQ.emoji;
+        document.getElementById("q-text").textContent = fmtNum(state.currentQ.text);
+
+        const fb = document.getElementById("feedback-msg");
+        fb.className = "feedback-msg";
+        fb.textContent = "";
+
+        const nextBtn = document.getElementById("btn-next");
+        nextBtn.classList.remove("show");
+
+        const optGrid = document.getElementById("options-grid");
+        optGrid.innerHTML = "";
+        const letters = ["अ", "ब", "क", "ड"];
+
+        state.currentQ.options.forEach((optVal, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.dataset.val = optVal;
+          btn.innerHTML = `
+            <span class="opt-letter">${letters[idx]}</span>
+            <span>${fmtNum(optVal)}</span>
+          `;
+          btn.addEventListener("click", () => handleAnswer(optVal, btn));
+          optGrid.appendChild(btn);
+        });
+
+        updateHeaderUI();
+
+        if (state.a11y.tts) {
+          const optsSpeech = state.currentQ.options
+            .map((o, i) => `पर्याय ${letters[i]}, ${o}`)
+            .join(". ");
+          speakMarathi(`प्रश्न क्रमांक ${state.qCount}. ${state.currentQ.text} ${optsSpeech}`);
+        }
+      }
+
+      function startTopic(topicId) {
+        playTone("click");
+        state.currentTopic = topicId;
+        state.qCount = 0;
+        const topic = TOPICS.find(t => t.id === topicId);
+
+        document.getElementById("home-view").style.display = "none";
+        const pv = document.getElementById("practice-view");
+        pv.classList.add("active");
+
+        const badge = document.getElementById("prac-topic-badge");
+        badge.textContent = `${topic.symbol} ${topic.title}`;
+        badge.className = `topic-badge ${topic.grad}`;
+
+        loadNextQuestion();
+      }
+
+      function handleAnswer(chosenVal, btnEl) {
+        if (state.answered) return;
+        state.answered = true;
+
+        const q = state.currentQ;
+        const isCorrect = chosenVal === q.ansStr;
+        const allBtns = document.querySelectorAll("#options-grid .opt-btn");
+        allBtns.forEach(b => (b.disabled = true));
+
+        const fb = document.getElementById("feedback-msg");
+        const topicId = state.currentTopic;
+        let lvl = state.topicLevels[topicId];
+
+        if (isCorrect) {
+          btnEl.classList.add("correct");
+          playTone("win");
+          launchConfetti();
+
+          state.score += lvl * 10;
+          state.totalCorrect += 1;
+          state.streak += 1;
+          state.wrongInRow = 0;
+          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+
+          let msg = `शाब्बास! अगदी बरोबर उत्तर! (+${fmtNum(lvl * 10)} गुण)`;
+          if (state.streak % 3 === 0 && lvl < 8) {
+            lvl += 1;
+            state.topicLevels[topicId] = lvl;
+            msg = `अभिनंदन! सलग ३ बरोबर उत्तरे! तुम्ही आता स्तर ${fmtNum(lvl)} वर पोहोचलात!`;
+          }
+
+          fb.textContent = msg;
+          fb.className = "feedback-msg show ok";
+          speakMarathi(msg);
+        } else {
+          btnEl.classList.add("wrong");
+          allBtns.forEach(b => {
+            if (b.dataset.val === q.ansStr) b.classList.add("correct");
+          });
+          playTone("wrong");
+
+          state.streak = 0;
+          state.wrongInRow += 1;
+
+          let msg = `काळजी करू नका! बरोबर उत्तर '${fmtNum(q.ansStr)}' आहे.`;
+          if (state.wrongInRow >= 2 && lvl > 1) {
+            lvl -= 1;
+            state.topicLevels[topicId] = lvl;
+            state.wrongInRow = 0;
+            msg = `बरोबर उत्तर '${fmtNum(q.ansStr)}' आहे. सरावासाठी स्तर ${fmtNum(lvl)} चे सोपे प्रश्न घेऊया.`;
+          }
+
+          fb.textContent = msg;
+          fb.className = "feedback-msg show err";
+          speakMarathi(msg);
+        }
+
+        document.getElementById("prac-streak").textContent = fmtNum(state.streak);
+        document.getElementById("prac-level").textContent = fmtNum(lvl);
+        document.getElementById("prac-grade-label").textContent = GRADE_LABELS[lvl];
+        document.getElementById("prac-progress-fill").style.width = `${(lvl / 8) * 100}%`;
+        document.getElementById("btn-next").classList.add("show");
+        updateHeaderUI();
+      }
+
+      // 9. EVENT LISTENERS
+      document.getElementById("btn-back").addEventListener("click", () => {
+        playTone("click");
+        clearConfetti();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        state.currentTopic = null;
+        document.getElementById("practice-view").classList.remove("active");
+        document.getElementById("home-view").style.display = "flex";
+        renderHome();
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => {
+        playTone("click");
+        clearConfetti();
+        loadNextQuestion();
+      });
+
+      document.getElementById("btn-script").addEventListener("click", () => {
+        playTone("click");
+        state.useDevanagari = !state.useDevanagari;
+        if (state.currentTopic) {
+          document.getElementById("prac-level").textContent = fmtNum(state.topicLevels[state.currentTopic]);
+          document.getElementById("prac-qnum").textContent = fmtNum(state.qCount);
+          document.getElementById("prac-streak").textContent = fmtNum(state.streak);
+          document.getElementById("q-text").textContent = fmtNum(state.currentQ.text);
+          document.querySelectorAll("#options-grid .opt-btn").forEach(btn => {
+            btn.querySelector("span:last-child").textContent = fmtNum(btn.dataset.val);
+          });
+          updateHeaderUI();
+        } else {
+          renderHome();
+        }
+      });
+
+      document.getElementById("btn-sound").addEventListener("click", () => {
+        state.soundOn = !state.soundOn;
+        if (state.soundOn) playTone("click");
+        updateHeaderUI();
+      });
+
+      document.getElementById("btn-speak-q").addEventListener("click", () => {
+        if (!state.currentQ) return;
+        const letters = ["अ", "ब", "क", "ड"];
+        const optsSpeech = state.currentQ.options
+          .map((o, i) => `पर्याय ${letters[i]}, ${o}`)
+          .join(". ");
+        speakMarathi(`${state.currentQ.text} ${optsSpeech}`, true);
+      });
+
+      document.getElementById("btn-hint").addEventListener("click", () => {
+        if (!state.currentQ) return;
+        playTone("click");
+        document.getElementById("hint-body").textContent = fmtNum(state.currentQ.hint);
+        document.getElementById("modal-hint").classList.add("open");
+        speakMarathi(state.currentQ.hint);
+      });
+
+      // Badges Modal
+      document.getElementById("btn-badges").addEventListener("click", () => {
+        playTone("click");
+        const maxLevel = Math.max(...Object.values(state.topicLevels));
+        const grid = document.getElementById("badges-grid");
+        grid.innerHTML = "";
+        BADGES.forEach(b => {
+          const unlocked = b.check({ ...state, maxLevel });
+          const div = document.createElement("div");
+          div.className = `badge-item ${unlocked ? "unlocked" : ""}`;
+          div.innerHTML = `
+            <div class="badge-icon">${b.icon}</div>
+            <div class="badge-name">${b.name}</div>
+            <div class="badge-req">${unlocked ? "मिळवले!" : b.req}</div>
+          `;
+          grid.appendChild(div);
+        });
+        document.getElementById("modal-badges").classList.add("open");
+      });
+
+      // Specially-Abled Modal & Toggles
+      document.getElementById("btn-a11y").addEventListener("click", () => {
+        playTone("click");
+        document.getElementById("modal-a11y").classList.add("open");
+      });
+
+      function bindA11yToggle(btnId, key, bodyClass, onEnableMsg) {
+        const btn = document.getElementById(btnId);
+        btn.addEventListener("click", () => {
+          state.a11y[key] = !state.a11y[key];
+          const isOn = state.a11y[key];
+          btn.textContent = isOn ? "चालू" : "बंद";
+          btn.classList.toggle("on", isOn);
+          if (bodyClass) document.body.classList.toggle(bodyClass, isOn);
+          if (key === "rm" && isOn) clearConfetti();
+          if (key === "tts" && isOn) speakMarathi(onEnableMsg, true);
+          updateHeaderUI();
+        });
+      }
+
+      bindA11yToggle("tog-tts", "tts", null, "बोलणारे विज्ञान सुरू झाले आहे. आता सर्व प्रश्न व संख्या शुद्ध मराठीत वाचल्या जातील.");
+      bindA11yToggle("tog-hc", "hc", "high-contrast");
+      bindA11yToggle("tog-lt", "lt", "large-text");
+      bindA11yToggle("tog-rm", "rm", "reduce-motion");
+
+      document.querySelectorAll("[data-close]").forEach(el => {
+        el.addEventListener("click", () => {
+          document.getElementById(el.dataset.close).classList.remove("open");
+        });
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach(bg => {
+        bg.addEventListener("click", e => {
+          if (e.target === bg) bg.classList.remove("open");
+        });
+      });
+
+      // Keyboard Shortcuts for Assistive Switches / Accessibility
+      window.addEventListener("keydown", e => {
+        const openModal = document.querySelector(".modal-backdrop.open");
+        if (e.key === "Escape" && openModal) {
+          openModal.classList.remove("open");
+          return;
+        }
+        if (openModal || !state.currentTopic) return;
+
+        const key = e.key.toLowerCase();
+        const optBtns = document.querySelectorAll("#options-grid .opt-btn");
+        if (["a", "1"].includes(key) && optBtns[0]) optBtns[0].click();
+        else if (["b", "2"].includes(key) && optBtns[1]) optBtns[1].click();
+        else if (["c", "3"].includes(key) && optBtns[2]) optBtns[2].click();
+        else if (["d", "4"].includes(key) && optBtns[3]) optBtns[3].click();
+        else if (key === " " || key === "r") {
+          e.preventDefault();
+          document.getElementById("btn-speak-q").click();
+        } else if (key === "h") {
+          document.getElementById("btn-hint").click();
+        } else if (key === "enter" && state.answered) {
+          document.getElementById("btn-next").click();
+        }
+      });
+
+      // Initialize App
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
